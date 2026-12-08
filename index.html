@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ALMAU AWARDS 2026 | Огай Д.В.</title>
+    <title>ALMAU AWARDS 2026 | Курсы — Огай Д.В.</title>
     <style>
         * {
             box-sizing: border-box;
@@ -19,25 +19,14 @@
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            padding: 24px 20px;
+            padding: 12px 20px 8px;
             position: relative;
         }
 
-        /* Увеличенный логотип в левом верхнем углу */
-        .top-left-logo {
-            position: absolute;
-            top: 22px;
-            left: 28px;
-            width: 74px;
-            height: 74px;
-            object-fit: contain;
-            z-index: 100;
-        }
-
-        /* Аккуратный переключатель языков в правом верхнем углу */
+        /* Переключатель языков в правом верхнем углу */
         .top-right-lang {
             position: absolute;
-            top: 26px;
+            top: 16px;
             right: 28px;
             display: inline-flex;
             background: #f4f7fb;
@@ -69,157 +58,260 @@
             color: #00338D;
         }
 
+        /* Шапка с логотипом AlmaU строго по центру */
         .header-container {
             width: 100%;
-            max-width: 1260px;
+            max-width: 1300px;
             text-align: center;
-            margin-top: 12px;
-            margin-bottom: 84px; /* Опустили карточки ниже на ~2 см */
+            margin-top: 0;
+            margin-bottom: 13px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .center-logo {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            margin-bottom: 12px;
         }
 
         h1 {
-            font-size: 34px;
+            font-size: 25px;
             font-weight: 800;
             color: #C8102E;
-            margin-bottom: 12px;
+            margin-bottom: 4px;
             letter-spacing: 0.8px;
             text-transform: uppercase;
         }
 
         .subtitle {
-            font-size: 16px;
+            font-size: 14px;
             color: #555555;
-            max-width: 760px;
-            line-height: 1.55;
+            max-width: 740px;
+            line-height: 1.4;
             margin: 0 auto;
         }
 
-        /* Сетка 5 карточек (+10% к размеру) */
-        .grid-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 22px;
-            max-width: 1260px;
+        /* Все 6 курсов всегда в один ряд */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 199px));
+            gap: clamp(10px, 1.1vw, 15px);
+            max-width: 1300px;
             width: 100%;
             justify-content: center;
             align-items: center;
-            padding-bottom: 30px;
+            margin-bottom: 15px;
         }
 
-        .card {
+        .course-card {
             display: block;
+            width: 100%;
+            aspect-ratio: 221 / 293;
             text-decoration: none;
             background: #ffffff;
             border: 2px solid #00338D;
-            border-radius: 17px;
+            border-radius: 15px;
             overflow: hidden;
             box-shadow: 0 5px 14px rgba(0, 51, 141, 0.10);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            width: 222px;
-            height: 293px;
-            position: relative;
-            flex-shrink: 0;
             cursor: pointer;
+            transition: all 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        .card img {
+        .course-card img {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: fill;
-            display: block;
-            transition: transform 0.3s ease, filter 0.3s ease;
+            transition: transform 0.28s ease, filter 0.28s ease;
         }
 
-        .card:hover {
-            transform: translateY(-9px) scale(1.035);
-            border-width: 3px;
+        .course-card:hover {
+            transform: translateY(-8px) scale(1.045);
+            border-width: 4px;
             border-color: #00338D;
-            box-shadow: 0 18px 36px rgba(0, 51, 141, 0.28), 0 0 0 3px rgba(0, 51, 141, 0.14);
+            box-shadow: 0 18px 36px rgba(0, 51, 141, 0.28), 0 0 0 4px rgba(0, 51, 141, 0.14);
         }
 
-        .card:hover img {
+        .course-card:hover img {
             transform: scale(1.02);
             filter: brightness(1.04) contrast(1.02);
         }
 
+        /* Нижний центральный блок GSB + курсы MBA */
+        .mba-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 1300px;
+            padding-top: 11px;
+            margin-bottom: 2px;
+            position: relative;
+        }
+
+        .mba-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(460px, 90%);
+            height: 1.5px;
+            background: #c3d1e6;
+        }
+
+        .gsb-logo {
+            height: 54px;
+            width: auto;
+            max-width: 240px;
+            object-fit: contain;
+            margin-bottom: 17px;
+            display: block;
+        }
+
+        .mba-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(10px, 1.1vw, 15px);
+            width: 100%;
+        }
+
+        /* Ширина карточек MBA строго равна ширине карточки верхнего ряда */
+        .mba-section .course-card {
+            width: calc((100% - 5 * clamp(10px, 1.1vw, 15px)) / 6);
+            max-width: 199px;
+        }
+
         footer {
             margin-top: auto;
-            font-size: 13.5px;
-            color: #8a94a6;
-            padding-top: 32px;
-            padding-bottom: 16px;
+            font-size: 11.8px;
+            color: #9ca5b5;
+            padding-top: 6px;
+            padding-bottom: 2px;
             text-align: center;
-            line-height: 1.6;
+            line-height: 1.35;
             width: 100%;
             letter-spacing: 0.2px;
         }
 
-        /* АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ И СМАРТФОНОВ */
+        /* ПОЛНОЭКРАННЫЙ ПРОСМОТРЩИК + 100% НЕВИДИМАЯ КРУГЛАЯ ЗОНА ПОВЕРХ ГЕРБА ALMAU */
+        .course-viewer {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            z-index: 9999;
+            display: none;
+        }
+
+        .course-viewer.open {
+            display: block;
+        }
+
+        .logo-back-hotspot {
+            position: fixed;
+            top: 12px;
+            left: 14px;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            outline: none;
+            box-shadow: none;
+            cursor: pointer;
+            z-index: 10000;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .viewer-frame {
+            width: 100%;
+            height: 100vh;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+
+        /* АДАПТАЦИЯ ПОД ЭКРАНЫ РАЗНОЙ ШИРИНЫ */
         @media (max-width: 960px) {
             .top-bar-mobile {
                 display: flex;
-                justify-content: space-between;
+                justify-content: flex-end;
                 align-items: center;
                 width: 100%;
-                margin-bottom: 14px;
-            }
-            .top-left-logo {
-                position: static;
-                width: 62px;
-                height: 62px;
+                margin-bottom: 10px;
             }
             .top-right-lang {
                 position: static;
             }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 740px) {
             body {
                 padding: 14px 12px;
             }
 
-            .header-container {
-                margin-top: 4px;
-                margin-bottom: 44px;
+            .center-logo {
+                width: 54px;
+                height: 54px;
+                margin-bottom: 10px;
             }
 
             h1 {
-                font-size: clamp(22px, 6.2vw, 28px);
-                margin-bottom: 8px;
+                font-size: clamp(20px, 5.8vw, 25px);
+                margin-bottom: 6px;
             }
 
             .subtitle {
-                font-size: 13.5px;
-                line-height: 1.45;
+                font-size: 13px;
                 padding: 0 6px;
             }
 
-            .grid-container {
-                display: grid;
+            .courses-grid {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 14px;
-                padding-bottom: 20px;
-                max-width: 460px;
+                max-width: 414px;
+                margin-bottom: 20px;
             }
 
-            .card {
+            .course-card {
                 width: 100%;
                 height: auto;
-                aspect-ratio: 222 / 293;
+                aspect-ratio: 221 / 293;
                 border-radius: 14px;
             }
 
-            /* 5-я карточка на мобильном аккуратно центрируется по ширине */
-            .card:last-child {
-                grid-column: 1 / -1;
-                max-width: calc(50% - 7px);
-                justify-self: center;
+            .gsb-logo {
+                height: 46px;
+                margin-bottom: 16px;
+            }
+
+            .mba-cards {
+                gap: 14px;
+                max-width: 414px;
+            }
+
+            .mba-section .course-card {
+                width: calc(50% - 7px);
+                max-width: 200px;
+            }
+
+            .logo-back-hotspot {
+                top: 10px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 64px;
+                height: 64px;
             }
 
             footer {
-                font-size: 12px;
-                padding-top: 20px;
-                padding-bottom: 12px;
+                font-size: 11.4px;
+                padding-top: 12px;
             }
         }
     </style>
@@ -227,10 +319,6 @@
 <body>
 
     <div class="top-bar-mobile">
-        <!-- Увеличенный логотип AlmaU в левом верхнем углу -->
-        <img src="almau.jpg" alt="AlmaU Logo" class="top-left-logo">
-
-        <!-- Аккуратный переключатель языков в правом верхнем углу -->
         <div class="top-right-lang" role="group" aria-label="Language switcher">
             <button type="button" class="lang-btn" data-lang="kz">ҚАЗ</button>
             <button type="button" class="lang-btn active" data-lang="ru">РУС</button>
@@ -239,57 +327,82 @@
     </div>
 
     <header class="header-container">
-        <h1>ALMAU AWARDS 2026</h1>
+        <img src="almau.jpg" alt="AlmaU Logo" class="center-logo">
+        <h1 data-i18n="pageTitle">КУРСЫ</h1>
         <p class="subtitle" data-i18n="subtitle">
-            Конкурсная заявка преподавателя Школы цифровых технологий и экономики Огай Д.В.<br>
-            на номинацию «Лучший преподаватель»
+            Цифровые образовательные платформы по экономическим дисциплинам
         </p>
     </header>
 
-    <main class="grid-container">
-        <!-- 1. Meaningful -> сразу открывает meaningful.html -->
-        <a href="meaningful.html" class="card" title="Meaningful — Ценность и связь с миссией">
-            <img src="pic-meaning.png" alt="Meaningful">
+    <!-- Все 6 курсов бакалавриата в один ряд -->
+    <main class="courses-grid">
+        <a href="https://ogaydv-prog.github.io/Microeconomics-BA/" class="course-card" title="Микроэкономика" onclick="openCourse(event, this)">
+            <img src="pic-micro.png" alt="Микроэкономика">
         </a>
 
-        <!-- 2. Educational -->
-        <a href="courses.html" class="card" title="Educational — Развитие знаний и компетенций">
-            <img src="pic-educational.png" alt="Educational">
+        <a href="https://ogaydv-prog.github.io/Economics-se/" class="course-card" title="Economics" onclick="openCourse(event, this)">
+            <img src="pic-economics.png" alt="Economics">
         </a>
 
-        <!-- 3. Stand Service -->
-        <a href="stand-service.html" class="card" title="Stand Service — Качество опыта и процессов">
-            <img src="pic-stand.png" alt="Stand Service">
+        <a href="https://ogaydv-prog.github.io/Economics-rus/" class="course-card" title="Экономика" onclick="openCourse(event, this)">
+            <img src="pic-econ-rus.png" alt="Экономика">
         </a>
 
-        <!-- 4. Impactful -->
-        <a href="impactful.html" class="card" title="Impactful — Подтверждённое влияние">
-            <img src="pic-impact.png" alt="Impactful">
+        <a href="https://ogaydv-prog.github.io/principles-economics/" class="course-card" title="Principles of Economics" onclick="openCourse(event, this)">
+            <img src="pic-pe.png" alt="Principles of Economics">
         </a>
 
-        <!-- 5. Financial Sustainability -->
-        <a href="sustainability.html" class="card" title="Financial Sustainability — Устойчивость результата и ресурсов">
-            <img src="pic-sustain.png" alt="Financial Sustainability">
+        <a href="https://ogaydv-prog.github.io/Monetary-economics-almau/" class="course-card" title="Monetary Economics" onclick="openCourse(event, this)">
+            <img src="pic-monetary.png" alt="Monetary Economics">
+        </a>
+
+        <a href="https://ogaydv-prog.github.io/Industrial-Economics/" class="course-card" title="Industrial Economics" onclick="openCourse(event, this)">
+            <img src="pic-industial.png" alt="Industrial Economics">
         </a>
     </main>
+
+    <!-- Отдельный центральный блок MBA: логотип GSB + курсы MBA -->
+    <section class="mba-section" aria-label="MBA Courses">
+        <img src="gsb.png" alt="Graduate School of Business AlmaU" class="gsb-logo">
+        <div class="mba-cards">
+            <a href="https://ogaydv-prog.github.io/Managerial-Economics/" class="course-card" title="Управленческая экономика / Managerial Economics" onclick="openCourse(event, this)">
+                <img src="pic-man-econ.png" alt="Управленческая экономика">
+            </a>
+            <a href="https://ogaydv-prog.github.io/Health-Economics-MBA-O26-ZDR/" class="course-card" title="Экономика здравоохранения / Health Economics" onclick="openCourse(event, this)">
+                <img src="health_economics.png" alt="Экономика здравоохранения">
+            </a>
+        </div>
+    </section>
 
     <footer>
         <p data-i18n="footerText">Огай Д.В. | Школа цифровых технологий и экономики | AlmaU 2026</p>
     </footer>
 
+    <!-- Полноэкранный просмотрщик: поверх герба AlmaU лежит полностью прозрачная кнопка возврата -->
+    <div id="courseViewer" class="course-viewer" aria-hidden="true">
+        <button type="button" id="logoBackBtn" class="logo-back-hotspot" onclick="closeCourse()" title="← К списку курсов" aria-label="К списку курсов"></button>
+        <iframe id="viewerFrame" class="viewer-frame" src="about:blank" title="Course Portal"></iframe>
+    </div>
+
     <script>
         const translations = {
             ru: {
-                subtitle: "Конкурсная заявка преподавателя Школы цифровых технологий и экономики Огай Д.В.<br>на номинацию «Лучший преподаватель»",
-                footerText: "Огай Д.В. | Школа цифровых технологий и экономики | AlmaU 2026"
+                pageTitle: "КУРСЫ",
+                subtitle: "Цифровые образовательные платформы по экономическим дисциплинам",
+                footerText: "Огай Д.В. | Школа цифровых технологий и экономики | AlmaU 2026",
+                toCoursesTitle: "← К списку курсов"
             },
             kz: {
-                subtitle: "Цифрлық технологиялар және экономика мектебі оқытушысы Огай Д.В.-ның<br>«Үздік оқытушы» номинациясына конкурстық өтінімі",
-                footerText: "Огай Д.В. | Цифрлық технологиялар және экономика мектебі | AlmaU 2026"
+                pageTitle: "КУРСТАР",
+                subtitle: "Экономикалық пәндер бойынша цифрлық білім беру порталдары мен интерактивті симуляторлар",
+                footerText: "Огай Д.В. | Цифрлық технологиялар және экономика мектебі | AlmaU 2026",
+                toCoursesTitle: "← Курстар тізіміне"
             },
             en: {
-                subtitle: "Competition Application by D. Ogay, Faculty of the School of Digital Technologies and Economics,<br>for the «Best Teacher» Nomination",
-                footerText: "D. Ogay | School of Digital Technologies and Economics | AlmaU 2026"
+                pageTitle: "COURSES",
+                subtitle: "Digital educational platforms for economics courses",
+                footerText: "D. Ogay | School of Digital Technologies and Economics | AlmaU 2026",
+                toCoursesTitle: "← Back to courses"
             }
         };
 
@@ -304,10 +417,32 @@
                     el.innerHTML = translations[lang][key];
                 }
             });
+            const logoBtn = document.getElementById('logoBackBtn');
+            if (logoBtn && translations[lang]) {
+                logoBtn.title = translations[lang].toCoursesTitle;
+            }
         }
 
         document.querySelectorAll('.lang-btn').forEach(btn => {
             btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+        });
+
+        function openCourse(e, link) {
+            e.preventDefault();
+            const url = link.getAttribute('href');
+            document.getElementById('viewerFrame').src = url;
+            document.getElementById('courseViewer').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCourse() {
+            document.getElementById('courseViewer').classList.remove('open');
+            document.getElementById('viewerFrame').src = 'about:blank';
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeCourse();
         });
     </script>
 
